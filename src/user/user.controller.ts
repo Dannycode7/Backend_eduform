@@ -2,6 +2,8 @@
 import { Controller, Delete, Get, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { UserService } from './user.service';
 import { JwtAuthGuard } from '../auth/auth.guard';
+import { Roles } from '../auth/role/role';
+import { RoleGuard } from '../auth/role/role.guard';
 import { Dtocreate } from './dtocreate';
 
 @Controller('user')
@@ -15,6 +17,8 @@ export class UserController {
     }
 
     @Get('alluser')
+    @UseGuards(JwtAuthGuard, RoleGuard)
+    @Roles('ADMIN')
     async getallUser(){
         return await this.userService.getallUser()
     }
